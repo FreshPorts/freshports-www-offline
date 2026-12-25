@@ -15,17 +15,17 @@ To use this, here is the outline of the steps you need to perform:
 
 Enjoy.
 
-To prepare:
+To prepare, starting in the directory where the package installs these files:
 
 ```
+cd /usr/local/www/freshports-www-offline
+sudo mkdir -p /usr/local/etc/nginx/html/maintenance
+sudo cp -p maintenance.html /usr/local/etc/nginx/html/maintenance
 sudo mkdir /usr/local/etc/nginx/includes.offline
-sudo cp offline.conf offline.inc /usr/local/etc/nginx/includes.offline
+sudo cp nginx-includes/offline.conf nginx-includes/offline.inc /usr/local/etc/nginx/includes.offline
 cd /usr/local/etc/nginx/includes.offline
 sudo ln -s  /usr/local/www/default_vhost_nginx/configuration/vhosts.conf default_vhost_nginx.conf
 sudo ln -s /usr/local/etc/freshports/vhosts.conf.nginx.freshports.net    freshports.NET.conf
-cd ..
-sudo mkdir -p /usr/local/etc/nginx/html/maintenance
-sudo cp -p maintenance.html /usr/local/etc/nginx/html/maintenance
 ```
 
 Customize offline.conf
@@ -33,7 +33,7 @@ Customize offline.conf
 * adjust IP addresses
 * adjust ssl_certificate & ssl_certificate_key
 
-Customtize maintenance/maintenance.html
+Customize /usr/local/etc/nginx/html/maintenance/maintenance.html
 
 To take websites offline:
 
@@ -45,7 +45,7 @@ sudo service nginx configtest
 sudo service nginx reload (might be enough, if not, reload)
 ```
 
-To take webites online:
+To take websites online:
 
 ```
 cd /usr/local/etc/nginx
